@@ -168,14 +168,14 @@ def build(compact=False):
           </g>
 
           <!-- Identity marker: all readable type stays outside the portal -->
-          <g transform="translate(51 36)">
+          <g transform="translate(51 727)">
             <path d="M14 0Q0 0 0 14L0 37 M14 0H153" fill="none" stroke="#e398a1" stroke-opacity=".66"/>
             <path d="m8 8 7 14 7-14M22 22V8l8 10V8M22 22l-8-10" fill="none" stroke="#ffd7c1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
             <text x="48" y="18" fill="#ffceb9" font-family="IBM Plex Mono" font-size="12" font-weight="500" letter-spacing="1.7">PERSONAL FIELD NOTES</text>
             <text x="48" y="33" fill="#b690a7" font-family="IBM Plex Mono" font-size="8.5" letter-spacing="2.2">CODE  /  PEOPLE  /  PIXELS</text>
           </g>
-          <g transform="translate(576 75)">
-            <circle cx="0" cy="0" r="2.4" fill="#ff6486"/><text x="11" y="4" fill="#ffaeaa" font-family="IBM Plex Mono" font-size="9" letter-spacing="1.6">SOUND: ON</text>
+          <g transform="translate(131850 130)">
+            <circle cx="0" cy="0" r="2.4" fill="#ff6486"/><text x="11" y="4" fill="#ffaeaa" font-family="IBM Plex Mono" font-size="9" letter-spacing="1.6">FIELD NOTES</text>
           </g>
           <g transform="translate(52 192)" font-family="Bodoni Moda" font-weight="700" font-size="181" font-style="italic" letter-spacing="-9">
             <title>YM555</title>
@@ -187,8 +187,8 @@ def build(compact=False):
             <rect y="-16" width="36" height="1" fill="#ffa89c"/>
             <path d="M0-18v-8M4-18v-5" stroke="#ffa89c"/>
             {sub}
-            <text x="1" y="21" fill="#ffb19e" font-family="IBM Plex Sans" font-weight="500" font-size="14" letter-spacing="3.8">MAKE A LITTLE NOISE.</text>
-            <text x="1" y="46" fill="#d0adbd" font-family="IBM Plex Sans" font-size="13" letter-spacing="1.7">敲一下。把想法做成真实的东西。</text>
+            <text x="4" y="45" fill="#ffb19e" font-family="IBM Plex Sans" font-weight="500" font-size="14" letter-spacing="3.8">MAKE A LITTLE NOISE.</text>
+            <text x="4" y="69" fill="#d0adbd" font-family="IBM Plex Sans" font-size="13" letter-spacing="1.7">敲一下。把想法做成真实的东西。</text>
           </g>
           <g transform="translate(58 390)">
             <path d="M0 0H34" stroke="#9e687f"/><path d="m27-3 7 3-7 3" fill="none" stroke="#ffa89c"/>

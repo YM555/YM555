@@ -115,9 +115,11 @@ def main():
     note = (ROOT/'README.md').read_text(encoding='utf-8')
     current = next(url for url in ('https://github.com/YM555/knock', 'https://github.com/YM555/Rain-cloud', 'https://github.com/YM555/dateparser', 'https://github.com/YM555/notes') if url in note)
     link = escape(chosen['html_url'], quote=True)
-    line = next(t for t in note.splitlines() if '<a href="' + current + '">查看源码 / 探索项目' in t)
-    updated_line = re.sub(r'^(<a href=")[^"]+("[^>]*>查看源码 / 探索项目)', lambda m: m[1]+link+m[2], line, count=1)
-    note = note.replace(line, updated_line, 1)
+    # 项目文字链接由稳定模板维护；图稿与工作流只刷新项目的内容，不更改导航方式。
+    line = next(t for t in note.splitlines() if '查看源码 / 探索项目' in t)
+    if 'href="https://github.com/' in line:
+        updated_line = re.sub(r'(href=")[^"]+("[^>]*>查看源码 / 探索项目)', lambda m: m[1]+link+m[2], line, count=1)
+        note = note.replace(line, updated_line, 1)
     note = re.sub(r'(data-knock-href=")[^"]+(")', lambda m: m[1]+link+m[2], note, count=1) if 'data-knock-href="' in note else note
     (out/'README.md').write_text(note, encoding='utf-8')
     print(f'已刷新：{chosen["name"]} · {day}')

@@ -7,18 +7,18 @@ lang: 'zh-CN'
 **MAKE A LITTLE NOISE.**　敲敲门，把一个想法做成真实的东西。
 
 <p align="center">
-  <a href="https://github.com/YM555/knock">
-    <img src="https://github.com/YM555/YM555/raw/refs/heads/main/assets/hero.svg" alt="YM555 · Knock on — 点击门环打开 knock，本地优先的 API 调试客户端" width="100%">
+  <a href="https://github.com/YM555/YM555/raw/refs/heads/main/assets/hero.svg" target="_blank" rel="noopener noreferrer">
+    <img src="https://github.com/YM555/YM555/raw/refs/heads/main/assets/hero.svg" alt="YM555 · Knock on — 点击打开动态门环版海报" width="1280" style="max-width:100%;height:auto">
   </a>
 </p>
 
 <p align="center">
-  <img src="https://github.com/YM555/YM555/raw/refs/heads/main/assets/knock-on.svg" alt="Knock on — a little code, a little noise" width="860">
+  <a href="https://github.com/YM555/YM555/raw/refs/heads/main/assets/knock-on.svg" target="_blank" rel="noopener noreferrer"><img src="https://github.com/YM555/YM555/raw/refs/heads/main/assets/knock-on.svg" alt="Knock on — a little code, a little noise" width="860"></a>
 </p>
 
 <h3 align="center">敲敲看。把想法做成真实的东西。</h3>
 
-**把鼠标移到门环上，点一下。** 如果图片没有随点击响应，使用下方的文字链接。
+[**打开动态版海报 ↗**](https://github.com/YM555/YM555/raw/refs/heads/main/assets/hero.svg)　·　直接看下方静态首页和项目文字。
 
 ## OPEN PROJECT / 在公开处打磨
 
@@ -65,7 +65,7 @@ lang: 'zh-CN'
 <summary><strong>这份设计 / THE ATELIER</strong></summary>
 
 - **主题**：把「Knock」做成一个人与人之间打招呼的门。大胶囊牌用衬线斜体字和暖象牙牌面呼应开灯的瞬间；门环用头像中的玫瑰粉与莓紫，环形刻度和按钮是唯一的庆祝装置。
-- **体验**：门环是图稿里的按钮。静图有完整署名和项目介绍；鼠标碰到外层门环时，轮廓会发光并轻微外扩，点击会缩一下门板，并打开项目。图稿不播放音频。
+- **体验**：主图和独立铭牌作为 README 内的静态图片呈现；「打开动态版海报」指向可独立显示的会客厅，那里点按门环有发光、缩放和项目入口，支持键盘和减少动态效果。图稿不播放音频。GitHub 的静态渲染不保证运行动画，所以静态版和可动版各有明确入口。
 - **固定链接**：上面用 GitHub `raw` + `fit=cover&seed=…` 的稳定链接，避免浏览器不同时间的缓存。仓库变化不需要前台远程 API 或在 README 中嵌入跟踪脚本。
 - **动态内容**：通过 GitHub 公开仓库接口更新海报里的推荐项目、技术栈和首选项目链接，不保存凭据，不读取私密仓库。图稿由 Actions 定时刷新，也可在 Actions 中手动运行；接口异常时保留上次可用的版本。
 - **支持的降级**：浏览器贴图未加载时，下面仍有可点击的文字；无法运行 SVG 动画时保留静态海报。SVG 自带的动效遵循「减少动态效果」。
