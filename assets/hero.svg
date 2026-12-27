@@ -167,7 +167,7 @@
           <!-- the portrait's smaller companion mark -->
           <g transform="translate(1221 38)">
             <path d="M0 0h13M13 0v13" stroke="#e496a3" stroke-opacity=".55"/>
-            <text x="-7" y="192" font-family="IBM Plex Mono" font-size="10" letter-spacing="3" fill="#d7a7b8" transform="translate(188 4) rotate(90)">2026 / 12 / 26 · PUBLIC / KEEP MAKING</text>
+            <text x="-7" y="192" font-family="IBM Plex Mono" font-size="10" letter-spacing="3" fill="#d7a7b8" transform="translate(188 4) rotate(90)">2026 / 12 / 27 · PUBLIC / KEEP MAKING</text>
           </g>
         </g>
         
