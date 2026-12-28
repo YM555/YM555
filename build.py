@@ -157,47 +157,6 @@ def page(hero):
 
 
 def main():
-    # 构建主页：动态图稿仅保留画作，脚本与灯光由网页集中控制。
-    import simple_page
-    from lxml import etree
-    node = etree.fromstring(art().encode('utf-8'))
-    for child in list(node):
-        if isinstance(child.tag, str) and child.tag.endswith(('}script', '}style')):
-            node.remove(child)
-    node.set('id', 'knock-art')
-    # 旧模板图层即使 display:none 也会进入 DOM，移除它们避免任何不该显示的文案泄漏。
-    ns = '{http://www.w3.org/2000/svg}'
-    for element in list(node):
-        if isinstance(element.tag, str) and element.tag.endswith(('}desc', '}text')):
-            node.remove(element)
-    # 主画作保留完整门板和暖色牌面；scene 的交互副本只留圆环门板与可动画的标牌。
-    for element in list(node.iter(ns + 'g')):
-        if element.get('class') == 'coordinate':
-            element.getparent().remove(element)
-    for element in list(node.iter(ns + 'g')):
-        if element.get('transform') in ('translate(51 727)', 'translate(131850 130)', 'translate(1689 493)', 'translate(58 390)'):
-            element.getparent().remove(element)
-    # 外层暖色牌面是可动画的标牌，保留完整的图形与渐变。
-    plaque = next(x for x in node.iter(ns + 'g') if x.get('transform') == 'translate(733 364) rotate(-12)')
-    mainstage = next(x for x in node.iter(ns + 'g') if x.get('class') == 'mainstage')
-    for child in list(mainstage):
-        if isinstance(child.tag, str) and child.tag.endswith('}g'):
-            # 动态入口里暖色牌面的实绘属于外层，舞台内仅留门环和阴影；标牌由独立外层随动画转动。
-            mainstage.remove(child)
-    for element in node.iter():
-        for key in list(element.attrib):
-            if key.lower().startswith('on'):
-                del element.attrib[key]
-    template = simple_page.page()
-    start = template.index('<button class="play"')
-    art_start = template.index('<!--ART-->', start)
-    markup = etree.tostring(node, encoding='unicode')
-    template = template.replace('<!--ART-->', markup, 1)
-    live = (ASSETS / 'knock-live.js').read_text(encoding='utf-8').replace('</script', '<\\/script')
-    template = template.replace('<script src="assets/knock-live.js"></script>', '<script>' + live + '</script>')
-    (ROOT / 'index.html').write_text(template, encoding='utf-8')
-    print('主页已构建，内联门环与互动脚本')
-    return
     (ASSETS / 'hero.svg').write_text(art(), encoding='utf-8')
     signature = art(compact=True)
     signature = signature.replace('<svg xmlns="http://www.w3.org/2000/svg" ', '<svg xmlns="http://www.w3.org/2000/svg" ', 1).replace(' xmlns:xlink="http://www.w3.org/1999/xlink"', '', 1)
