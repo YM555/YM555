@@ -20,5 +20,5 @@ lang: 'zh-CN'
 
 <!--
 改文案：编辑本文件。改首页：编辑 simple_page.py。
-更新动作只检查公开的 knock 仓库和正式版本，同步这个 README 里的仓库链接。
+更新动作只检查公开的 knock 仓库和正式版本，同步本主页的 index.html。
 -->
