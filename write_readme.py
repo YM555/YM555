@@ -5,7 +5,7 @@ BASE = 'https://github.com/YM555/YM555'
 RAW = BASE + '/raw/refs/heads/main/assets/'
 PAGES = 'https://github.com/YM555/YM555/actions/workflows/profile.yml'
 RAW_MAIN = RAW + 'hero.svg'
-RAW_PLAY = RAW + 'profile.html'
+RAW_PLAY = RAW + 'artwork.html'
 
 # The rendered README uses GitHub's native Markdown wrapper. No third-party images, scripts, badges, counters or API keys.
 readme = f'''**MAKE A LITTLE NOISE.**　敲敲门，把一个想法做成真实的东西。

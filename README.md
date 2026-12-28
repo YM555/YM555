@@ -16,7 +16,7 @@ lang: 'zh-CN'
 
 <h3 align="center">敲敲看。把想法做成真实的东西。</h3>
 
-<sub><a href="https://github.com/YM555/YM555/raw/refs/heads/main/assets/profile.html">打开动态版海报 ↗</a> · 直接看下方静态首页和项目文字。</sub>
+<sub><a href="https://github.com/YM555/YM555/raw/refs/heads/main/assets/artwork.html">打开动态版海报 ↗</a> · 直接看下方静态首页和项目文字。</sub>
 
 ## OPEN PROJECT / 在公开处打磨
 
