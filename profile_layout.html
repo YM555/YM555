@@ -1,0 +1,53 @@
+    <header class="page top">
+      <a class="who" href="https://github.com/YM555"><span>YM555</span></a>
+      <nav aria-label="主页导航"><a href="#knock">knock</a><a href="#repositories">仓库</a><a href="https://github.com/YM555/knock/releases">下载</a></nav>
+    </header>
+    <main class="page">
+      <section class="intro" aria-labelledby="profile-title">
+        <div class="identity">
+          <div class="hello">
+            <div class="face"><img src="https://github.com/YM555.png?size=264" width="108" height="108" alt="YM555 的 GitHub 头像"></div>
+            <div class="greeting"><h1 id="profile-title">YM555</h1><p class="bio">写点代码。</p></div>
+          </div>
+          <p class="version"><span>knock</span> v{version} · Windows</p>
+          <p class="summary">{description}</p>
+          <ul class="actions">
+            <li><a class="primary" href="https://github.com/YM555/knock/releases/latest">下载 Windows 版 <span aria-hidden="true">↓</span></a></li>
+            <li><a class="secondary" href="https://github.com/YM555/knock">查看源码 <span aria-hidden="true">↗</span></a></li>
+          </ul>
+        </div>
+        <div class="doorway">
+          <button class="play" type="button" aria-label="打开 knock 项目" aria-controls="live-copy" aria-pressed="false">
+            <!--ART-->
+          </button>
+          <div class="under"><p id="live-copy" role="status" aria-live="polite">点一下，打开 knock。</p><span class="play-label" aria-hidden="true">点门环 ↗</span></div>
+        </div>
+      </section>
+      <section class="more" id="knock" aria-labelledby="ui-heading">
+        <div class="section-title"><h2 id="ui-heading">knock</h2><p>桌面 API 调试客户端，项目数据保存在本机。</p></div>
+        <div class="themes" role="group" aria-label="切换界面截图">
+          <button type="button" data-theme="dark" aria-pressed="true">深色</button><button type="button" data-theme="light" aria-pressed="false">浅色</button>
+        </div>
+        <div class="gallery" aria-label="knock 真实界面截图">
+          <figure class="main-shot">
+            <a href="https://github.com/YM555/knock"><picture><source id="theme-shot" media="(prefers-color-scheme: light)" srcset="{light}"><img id="current-shot" src="{screenshot}" width="1440" height="900" loading="lazy" alt="knock 的请求编辑器：左边是接口列表，上方是 POST 请求和 JSON，下方是响应体。"></picture></a>
+            <figcaption><span>请求编辑器</span><span id="theme-note">深色主题</span></figcaption>
+          </figure>
+          <figure class="side-shot">
+            <a href="https://github.com/YM555/knock/tree/master/docs/screenshots"><img src="{more}" width="1440" height="900" loading="lazy" alt="knock 工作台：没有打开标签页时，显示接口列表、最近历史和项目概况。"></a>
+            <figcaption><span>工作台</span><span>更多截图 ↗</span></figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="repos" id="repositories" aria-labelledby="repos-heading">
+        <div class="section-title"><h2 id="repos-heading">仓库</h2><p><a href="https://github.com/YM555?tab=repositories">全部仓库 ↗</a></p></div>
+        <ul class="repo-list">
+          <li><a class="repo" href="https://github.com/YM555/knock"><span class="repo-name">knock</span><span class="repo-desc">桌面 API 调试客户端，数据保存在本机。</span><span class="lang rust"><i></i>Rust</span></a></li>
+          <li><a class="repo" href="https://github.com/YM555/dateparser"><span class="repo-name">dateparser</span><span class="repo-desc">日期解析工具。</span><span class="lang python"><i></i>Python</span></a></li>
+          <li><a class="repo" href="https://github.com/YM555/notes"><span class="repo-name">notes</span><span class="repo-desc">收集</span></a></li>
+          <li><a class="repo" href="https://github.com/YM555/Rain-cloud"><span class="repo-name">Rain-cloud</span><span class="repo-desc">Java 仓库</span><span class="lang java"><i></i>Java</span></a></li>
+        </ul>
+      </section>
+    </main>
+    <footer class="page foot"><p>YM555 · <a href="https://github.com/YM555/knock">knock 源码</a> · <a href="https://github.com/YM555/knock/blob/master/LICENSE">MIT License</a></p></footer>
+    <script src="assets/knock-live.js"></script>

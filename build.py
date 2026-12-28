@@ -190,10 +190,9 @@ def main():
                 del element.attrib[key]
     template = simple_page.page()
     start = template.index('<button class="play"')
-    art_start = template.index('<svg', start)
-    art_end = template.index('</svg>', art_start) + len('</svg>')
+    art_start = template.index('<!--ART-->', start)
     markup = etree.tostring(node, encoding='unicode')
-    template = template[:art_start] + markup + template[art_end:]
+    template = template.replace('<!--ART-->', markup, 1)
     live = (ASSETS / 'knock-live.js').read_text(encoding='utf-8').replace('</script', '<\\/script')
     template = template.replace('<script src="assets/knock-live.js"></script>', '<script>' + live + '</script>')
     (ROOT / 'index.html').write_text(template, encoding='utf-8')

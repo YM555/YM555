@@ -7,7 +7,7 @@
   let opening = false;
   const play = document.querySelector('button.play');
   const source = document.querySelector('a.secondary');
-  const link = play && play.querySelector('svg .scene');
+  const hitArea = play && play.querySelector('svg .scene');
   function start() {
     const art = document.querySelector('#knock-art');
     const scene = art && art.querySelector('.scene');
@@ -96,15 +96,32 @@
       if (node) node.setAttribute('aria-pressed', 'true');
       if (state) state.textContent = '正在打开 knock。';
       // 直接导航在受信任的用户激活内发起，不依赖嵌套 SVG 合成事件。
-      window.location.href = source ? source.href : project;
+      // 同一页上的普通超链接在 Chromium 的跨进程跳转时最稳定，原生处理也保留打开/新标签页等操作。
+      if (source) window.open(source.href, '_blank', 'noopener');
+      else window.location.assign(project);
     };
-    // 鼠标按下时直接处理；键盘用 click（detail===0）处理，触屏由 pointerup 处理。
     // 键盘点击 detail 为 0；鼠标或触摸的 click 都在用户激活内完成。
     play.addEventListener('click', event => {
       if (event.detail === 0 || event.isTrusted) launch();
     });
-    return;
   }
+  // 新主页展示真实项目界面，允许手动选深浅截图；旧独立图稿没有此控件，仍沿用原有指针互动。
+  const themeButtons = Array.from(document.querySelectorAll('button[data-theme]'));
+  const themeShot = document.getElementById('theme-shot');
+  const themeNote = document.getElementById('theme-note');
+  const darkShot = 'https://github.com/YM555/knock/raw/refs/heads/master/docs/screenshots/screenshot-editor-dark.png';
+  const lightShot = 'https://github.com/YM555/knock/raw/refs/heads/master/docs/screenshots/screenshot-editor.png';
+  const themeQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
+  function showTheme(choice) {
+    const isLight = choice === 'light';
+    themeButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.theme === choice)));
+    if (themeShot) themeShot.media = isLight ? 'all' : 'not all';
+    if (themeShot) themeShot.srcset = isLight ? lightShot : darkShot;
+    if (themeNote) themeNote.textContent = isLight ? '浅色主题' : '深色主题';
+  }
+  themeButtons.forEach(button => button.addEventListener('click', () => showTheme(button.dataset.theme)));
+  if (themeQuery && themeQuery.addEventListener) themeQuery.addEventListener('change', event => showTheme(event.matches ? 'light' : 'dark'));
+  if (play) return;
   const over = () => { if (!quietMotion()) { hovering = true; glow = Math.max(glow, .36); paint(); } };
   const leave = () => { hovering = false; if (!quietMotion()) paint(); };
   if (play) { play.addEventListener('pointerenter', over); play.addEventListener('pointerleave', leave); }
