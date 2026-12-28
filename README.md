@@ -5,7 +5,7 @@ lang: 'zh-CN'
 ---
 
 <div align="center">
-  <a href="https://github.com/YM555/YM555/blob/main/index.html"><img src="assets/profile-door.png" alt="YM555 的粉紫门环封面。点击打开可敲击的版本。" width="100%" /></a>
+  <a href="https://github.com/YM555/YM555/blob/main/index.html"><img src="https://github.com/YM555/YM555/raw/refs/heads/main/assets/profile-door.png" alt="YM555 的粉紫门环封面。点击打开可敲击的版本。" width="100%" /></a>
 </div>
 
 <h2>YM555</h2>
