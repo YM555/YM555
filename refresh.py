@@ -104,6 +104,9 @@ def main():
         raise SystemExit('当前没有可展示的公开项目，保留原图。')
     updated = render_project(chosen, day)
     if args.check:
+        # 恢复后的公开首页也内联了门环和交互，只验证其存在，不改写任何线上文件。
+        if not (ROOT/'index.html').is_file() or 'id="knock-art"' not in (ROOT/'index.html').read_text(encoding='utf-8'):
+            raise SystemExit('公开主页图稿缺失，保留当前主页。')
         print(f'公开项目校验通过：{chosen["name"]} ({chosen["html_url"]})')
         print(f'图稿字节数：{len(updated.encode("utf-8"))}')
         return
