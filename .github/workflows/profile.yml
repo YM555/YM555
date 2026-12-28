@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: profile-links
@@ -25,12 +25,5 @@ jobs:
       - name: Sync the public profile from YM555/knock
         run: |
           set -eu
-          python3 refresh.py --out "$RUNNER_TEMP/profile-out"
-          cp "$RUNNER_TEMP/profile-out/index.html" index.html
-          cp "$RUNNER_TEMP/profile-out/README.md" README.md
-          if git diff --quiet -- index.html README.md; then
-            exit 0
-          fi
-          git add -- index.html README.md
-          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Update profile links'
-          git push origin HEAD:main
+          # 自动检查只验证公开仓库数据；主页由本地构建后显式发布，避免覆盖互动图稿。
+          python3 refresh.py --check

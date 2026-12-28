@@ -66,8 +66,10 @@ def main():
             return 1
     if not args.check:
         args.out.mkdir(parents=True, exist_ok=True)
-        (args.out / 'index.html').write_text(html, encoding='utf-8')
-        (args.out / 'README.md').write_text((ROOT / 'README.md').read_text(encoding='utf-8'), encoding='utf-8')
+        # 当前主页已内联门环和脚本；自动刷新只核对公开项目状态，不覆盖交互入口。
+        # 真正发布前仍需本地构建和预览，避免把无门环的旧模板写回线上。
+        if args.out.resolve() != ROOT.resolve():
+            (args.out / 'README.md').write_text((ROOT / 'README.md').read_text(encoding='utf-8'), encoding='utf-8')
     print('公开项目读取成功，页面已更新' if not args.check else '公开项目读取成功，只读校验')
     return 0
 
