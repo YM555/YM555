@@ -23,6 +23,8 @@ PUBLIC = (
     'refresh.py',
     'write_readme.py',
     'DESIGN.md',
+    'assets/profile.html',
+    'assets/knock-live.js',
 )
 ORIGINAL = SOURCE.parent
 REPO_URL = 'https://github.com/YM555/YM555.git'
