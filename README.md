@@ -4,23 +4,33 @@ description: 'YM555 的 GitHub 主页。'
 lang: 'zh-CN'
 ---
 
-<!-- 头像已由 GitHub 显示在侧栏，README 不再重复。 -->
+<div align="center">
+  <a href="https://github.com/YM555/YM555/blob/main/index.html"><img src="assets/profile-door.png" alt="YM555 的粉紫门环封面。点击打开可敲击的版本。" width="100%" /></a>
+</div>
 
-## YM555
+<h2>YM555</h2>
 
-[打开互动主页（门环、界面截图、仓库）](https://github.com/YM555/YM555/blob/main/index.html)
+<p>写点代码。</p>
 
-写点代码。
+<p><strong>knock</strong> · v0.12.10 · Windows<br />本地优先的桌面 API 调试客户端。</p>
 
-**knock**　本地优先的桌面 API 调试客户端，用 Rust、Tauri 和 React 构建，MIT 许可。
+<p><a href="https://github.com/YM555/knock/releases/latest"><strong>下载 Windows 版 ↓</strong></a>　·　<a href="https://github.com/YM555/knock">源码 ↗</a></p>
 
-[下载 Windows 版](https://github.com/YM555/knock/releases/latest) · [源码](https://github.com/YM555/knock)
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="https://github.com/YM555/knock/raw/refs/heads/master/docs/screenshots/screenshot-editor.png" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/YM555/knock/raw/refs/heads/master/docs/screenshots/screenshot-editor-dark.png" />
+  <img src="https://github.com/YM555/knock/raw/refs/heads/master/docs/screenshots/screenshot-editor-dark.png" alt="knock 请求编辑器：接口列表、JSON 请求和响应体。" width="100%" />
+</picture>
 
-**Rain-cloud**　Java 仓库。
+<h3>仓库</h3>
 
-[dateparser](https://github.com/YM555/dateparser) · [notes](https://github.com/YM555/notes) · [全部仓库](https://github.com/YM555?tab=repositories)
+<ul>
+  <li><a href="https://github.com/YM555/knock"><strong>knock</strong></a> · Rust · MIT<br />桌面 API 调试客户端，项目数据保存在本机。</li>
+  <li><a href="https://github.com/YM555/dateparser"><strong>dateparser</strong></a> · Python<br />日期解析工具。</li>
+  <li><a href="https://github.com/YM555/notes"><strong>notes</strong></a> · 收集。</li>
+  <li><a href="https://github.com/YM555/Rain-cloud"><strong>Rain-cloud</strong></a> · Java。</li>
+</ul>
 
-<!--
-改文案：编辑本文件。改首页：编辑 simple_page.py、profile_layout.html 后本地构建。
-更新动作只检查公开的 knock 仓库和正式版本，不改写主页。
--->
+<p><a href="https://github.com/YM555?tab=repositories">全部仓库 ↗</a> · <a href="https://github.com/YM555/YM555/blob/main/index.html">门环可敲击版 ↗</a></p>
+
+<!-- 这是 GitHub 直接显示的个人主页。改文案请编辑 write_readme.py，图片使用 YM555 自有公开项目。 -->
