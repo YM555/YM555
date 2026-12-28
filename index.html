@@ -3,158 +3,83 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark light">
-  <meta name="description" content="YM555 的 GitHub 主页。">
-  <title>YM555</title>
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#17101e">
+  <meta name="description" content="YM555 的个人 GitHub 会客厅。点一下门环，听听 knock 这件本地优先的 API 调试工具。">
+  <title>YM555 — Knock on.</title>
   <style>
-    :root {
-      color-scheme: dark;
-      --page: #19171f;
-      --panel: #24212b;
-      --ink: #f2eeea;
-      --muted: #b5acb6;
-      --line: #37303e;
-      --link: #ffa99e;
-      --focus: #ffd394;
-      --stage: #100d16;
-      --note: #d78c9d;
-      --row: #231f29;
-    }
-    @media (prefers-color-scheme: light) {
-      :root { color-scheme: light; --page: #f4f2f0; --panel: #fcfbf9; --ink: #28202d; --muted: #655965; --line: #d9d0d7; --link: #9e3f50; --focus: #8c5024; --stage: #261e2c; --note: #9f475e; --row: #eeeaed; }
-    }
     * { box-sizing: border-box; }
-    html { background: var(--page); color: var(--ink); }
-    body { margin: 0; font: 15px/1.75 system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; }
+    html { background: #17101e; color: #fff0dd; scroll-behavior: smooth; }
+    body { margin: 0; font-family: "IBM Plex Sans", "Microsoft YaHei", sans-serif; background: radial-gradient(ellipse at 53% -10%, #3e2939 0, #17101e 50%); }
     a { color: inherit; }
-    a:focus-visible, button:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
-    .page { width: min(calc(100% - 44px), 880px); margin: 0 auto; }
-    .top { display: flex; align-items: center; justify-content: space-between; min-height: 75px; border-bottom: 1px solid var(--line); }
-    .who { text-decoration: none; font-weight: 680; font-size: 16px; letter-spacing: .02em; }
-    .top nav { display: flex; gap: 26px; font-size: 13px; }
-    .top nav a { text-decoration: none; color: var(--muted); }
-    .top nav a:hover { color: var(--link); }
-    .intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.13fr); gap: 35px; align-items: center; padding: 44px 0 42px; }
-    .identity { min-width: 0; }
-    .hello { display: flex; align-items: center; gap: 21px; }
-    .face { display: inline-block; border-radius: 50%; padding: 5px; background: linear-gradient(140deg, #ffd39f, #ff8f96 42%, #bd5d89); box-shadow: 0 0 28px #ff78932b; }
-    .face img { display: block; width: 108px; height: 108px; border-radius: 50%; object-fit: cover; }
-    .face { position: relative; }
-    .face::after { content: ""; position: absolute; right: -6px; bottom: 7px; width: 18px; height: 18px; border-radius: 50%; background: radial-gradient(circle at 35% 33%, #ffe0ae, #ff8c9e 45%, #b64264); border: 3px solid var(--page); box-shadow: 0 0 14px #ff8b9f70; }
-    .greeting { margin: 0; }
-    h1 { font-size: 35px; line-height: 1.2; font-weight: 720; letter-spacing: -.045em; margin: 0 0 5px; }
-    .bio { margin: 0; color: var(--muted); font-size: 14px; }
-    .version { display: flex; align-items: center; gap: 11px; margin: 0 0 10px; font: 12px/1.7 Consolas, "IBM Plex Mono", monospace; color: var(--muted); letter-spacing: .035em; }
-    .version span { display: inline-block; padding: 1px 8px; border: 1px solid var(--line); border-radius: 4px; color: var(--ink); font-size: 12px; font-weight: 600; }
-    .summary { max-width: 30em; margin: 0 0 22px; color: var(--muted); line-height: 1.85; }
-    .actions { display: flex; flex-wrap: wrap; gap: 10px; padding: 0; margin: 0; list-style: none; }
-    .actions a { display: inline-flex; gap: 9px; align-items: center; justify-content: center; min-height: 40px; padding: 5px 15px; border-radius: 6px; font-size: 13px; font-weight: 600; text-decoration: none; }
-    .primary { color: #291924; background: #ffb59f; }
-    .primary:hover { background: #ffd0aa; }
-    .secondary { color: var(--ink); border: 1px solid var(--line); }
-    .secondary:hover { color: var(--link); border-color: var(--link); }
-    .doorway { min-width: 0; }
-    .play { display: block; width: 100%; padding: 0; border: 0; border-radius: 12px; background: var(--stage); overflow: hidden; position: relative; line-height: 0; box-shadow: 0 16px 32px #08050d4d, 0 0 0 1px #c28aab29; }
-    .play svg { display: block; width: 100%; height: auto; border-radius: 12px; }
-    .play .scene { cursor: pointer; pointer-events: all; }
-    .play .scene:focus-visible { outline: none; }
-    .play:has(.scene:focus-visible) { outline: 2px solid var(--focus); outline-offset: 5px; }
-    .play .mainstage { transition: filter .20s ease-out; }
-    .play .scene:hover .mainstage, .play:hover .mainstage { filter: drop-shadow(0 0 20px #ff628a66); }
-    .play .scene.is-tapped .mainstage { filter: drop-shadow(0 0 29px #ff8aa7b3); }
-    .play .ringeffect.rim { transition: opacity .15s ease-out; }
-    .play .scene:hover .ringeffect.rim { opacity: 1; }
-    .play .scene.is-tapped .ringeffect { opacity: 1; animation: ring-out .40s ease-out both; }
-    .play .pulse, .play .scene .coordinate, .play .scene .auraglow, .play .scene .spark, .play .scene .rippulse { display: none !important; }
-    .play .scene > g:not(.mainstage) { display: none !important; }
-    @keyframes ring-out { from { opacity: .65; } to { opacity: 0; } }
-    .under { display: flex; justify-content: space-between; gap: 10px; margin: 11px 3px 0; font-size: 12px; line-height: 1.75; color: var(--muted); }
-    #live-copy { margin: 0; }
-    .play-label { flex: 0 0 auto; color: var(--link); }
-    .more, .repos { border-top: 1px solid var(--line); padding: 32px 0 34px; }
-    .section-title { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 5px 16px; margin-bottom: 19px; }
-    h2 { font-size: 21px; line-height: 1.45; margin: 0; font-weight: 690; letter-spacing: -.02em; }
-    .section-title p { margin: 0; font-size: 13px; color: var(--muted); }
-    .section-title a { color: var(--link); text-underline-offset: .23em; }
-    .themes { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; padding: 2px; margin: 0 0 15px; gap: 2px; }
-    .themes button { appearance: none; border: 0; border-radius: 4px; padding: 4px 15px; background: transparent; color: var(--muted); font: inherit; font-size: 12px; line-height: 1.65; cursor: pointer; }
-    .themes button[aria-pressed="true"] { background: var(--row); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
-    .themes button:hover { color: var(--link); }
-    .gallery { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 14px; align-items: start; }
-    figure { margin: 0; min-width: 0; }
-    figure a { display: block; overflow: hidden; border-radius: 8px; border: 1px solid var(--line); line-height: 0; box-shadow: 0 12px 24px #09051133; }
-    figure a:hover { border-color: var(--link); }
-    figure img { display: block; width: 100%; height: auto; aspect-ratio: 1440 / 900; object-fit: cover; }
-    figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 3px 12px; margin: 8px 2px 0; font-size: 12px; color: var(--muted); line-height: 1.6; }
-    figcaption span:last-child { color: var(--note); }
-    .repo-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 0; margin: 0; list-style: none; }
-    .repo-list li { min-width: 0; }
-    .repo { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: center; align-items: center; height: 100%; min-height: 90px; column-gap: 12px; padding: 15px 18px; border-radius: 8px; background: var(--row); border: 1px solid var(--line); text-decoration: none; }
-    .repo:hover { border-color: var(--link); }
-    .repo-name { font-weight: 640; font-size: 15px; color: var(--ink); }
-    .repo-desc { grid-column: 1 / -1; color: var(--muted); font-size: 12px; line-height: 1.8; overflow-wrap: anywhere; }
-    .lang { display: inline-flex; align-items: center; gap: 5px; font: 11px/1.6 Consolas, monospace; color: var(--muted); }
-    .lang i { width: 7px; height: 7px; border-radius: 50%; background: var(--note); }
-    .lang.rust i { background: #de9a70; }
-    .lang.python i { background: #75a8b8; }
-    .lang.java i { background: #d39a69; }
-    .foot { padding: 0 0 34px; color: var(--muted); font-size: 12px; }
-    .foot p { margin: 0; }
-    .foot a { color: var(--note); text-underline-offset: .23em; }
-    @media (max-width: 720px) {
-      .page { width: min(calc(100% - 36px), 560px); }
-      .top { min-height: 64px; }
-      .top nav { gap: 20px; }
-      .intro { grid-template-columns: 1fr; gap: 26px; padding: 27px 0 30px; }
-      .face img { width: 76px; height: 76px; }
-      .hello { gap: 16px; }
-      .greeting { display: flex; flex-direction: column; gap: 3px; }
-      .hello + .version { margin-top: 24px; }
-      h1 { font-size: 30px; margin: 0; }
-      .bio { font-size: 13px; }
-      .play { max-width: 580px; }
-      .under { margin-top: 9px; }
-      .more, .repos { padding: 26px 0 27px; }
-      .section-title { margin-bottom: 14px; }
-      h2 { font-size: 19px; }
-      .gallery { grid-template-columns: 1fr; gap: 18px; }
-      .side-shot { width: 100%; }
-      .repo-list { gap: 9px; }
-      .repo { padding: 12px 13px; min-height: 91px; column-gap: 7px; }
-      .foot { padding-bottom: 28px; }
+    :focus-visible { outline: 2px solid #ffd394; outline-offset: 5px; }
+    .wrap { width: min(1240px, calc(100% - 56px)); margin: 0 auto; }
+    .masthead { min-height: 86px; display: flex; justify-content: space-between; gap: 24px; align-items: center; border-bottom: 1px solid #563746; }
+    .brand { text-decoration: none; font-weight: 700; letter-spacing: .07em; font-size: 1.2rem; }
+    .brand i { font-family: Georgia, serif; } .brand span { color: #ffa89c; padding-left: 10px; }
+    .eyebrow { font: 500 .68rem/1.7 Consolas, "IBM Plex Mono", monospace; letter-spacing: .15em; color: #ffa89c; }
+    .masthead .eyebrow { margin: 0; }
+    .poster { overflow: hidden; margin: 34px 0 54px; border: 1px solid #5a3d55; border-radius: 12px; background: #17101e; box-shadow: 0 28px 90px #04020975; line-height: 0; }
+    .poster svg { display: block; width: 100%; height: auto; }
+    .caption { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding-bottom: 22px; color: #c5a4b8; font: 12px/1.8 Consolas, monospace; }
+    .instruction { display: flex; gap: 12px; align-items: center; margin: 0; }
+    .instruction .glyph { border: 1px solid #ab607a; border-radius: 7px; color: #ffdab5; padding: 2px 8px; font: 15px/1.6 Georgia, serif; }
+    .instruction b { color: #fff0dd; font-weight: 400; }
+    .identity { text-align: right; } .identity strong { color: #ffceb8; font-weight: 400; }
+    .strip { border-top: 1px solid #654256; border-bottom: 1px solid #654256; padding: 29px 0; margin-bottom: 46px; display: flex; justify-content: space-between; align-items: center; gap: 28px; }
+    .strip h1 { font-size: clamp(1.9rem, 3.2vw, 2.6rem); font-weight: 600; margin: 6px 0 0; line-height: 1.2; letter-spacing: -.035em; }
+    .strip p { margin: 0; color: #c2a1b3; font-size: .87rem; max-width: 265px; line-height: 1.9; }
+    .project { display: grid; grid-template-columns: 1fr 1.40fr; gap: 8%; align-items: end; padding-bottom: 56px; }
+    .project h2 { font: 700 clamp(4.7rem, 11vw, 7.8rem)/.86 Georgia, serif; letter-spacing: -.07em; margin: 14px 0 26px; color: #fff0dd; }
+    .project .eyebrow { display: flex; gap: 12px; align-items: center; color: #ffae9e; }
+    .project .eyebrow::before { content: ""; display: block; width: 20px; height: 2px; background: currentColor; }
+    .lede { font-size: .96rem; color: #d0b2c0; line-height: 1.85; margin: 0 0 24px; max-width: 31em; }
+    .link { text-decoration: none; display: inline-flex; gap: 21px; align-items: center; padding: 13px 0 11px; border-bottom: 1px solid #bd6884; font-weight: 500; font-size: .9rem; }
+    .link svg { width: 17px; height: 17px; transition: transform .2s ease; }
+    .link:hover svg { transform: translate(3px, -3px); } .link:hover { color: #ffa9a5; }
+    .facts { margin: 0; border-top: 1px solid #654256; }
+    .facts > div { display: grid; grid-template-columns: 124px 1fr; column-gap: 12px; border-bottom: 1px solid #443042; align-items: center; padding: 17px 0; min-height: 55px; }
+    .facts dt { font: 10px/1.7 Consolas, monospace; color: #d1a2b5; letter-spacing: .15em; } .facts dd { font-size: .89rem; margin: 0; line-height: 1.6; }
+    .facts a { text-underline-offset: 4px; text-decoration-color: #b85b7b; } .facts a:hover { color: #ffa99c; }
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; } .chip { border: 1px solid #6e465d; border-radius: 4px; padding: 1px 8px; font: 10px/1.75 Consolas, monospace; color: #ffe0dc; letter-spacing: .05em; }
+    .also { border-top: 1px solid #503445; padding: 25px 0 38px; display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+    .also p { margin: 0; font-size: .82rem; color: #bea0b3; } .also .eyebrow { margin-right: 12px; }
+    .also nav { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+    .also nav a { display: inline-block; padding: 8px 0; font-size: .8rem; text-underline-offset: 5px; text-decoration-color: #8d5673; }
+    .also nav a:hover { color: #ffd394; text-decoration-color: #ffd394; }
+    footer { border-top: 1px solid #3a2939; } footer .wrap { padding: 28px 0; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; align-items: center; }
+    footer p { margin: 0; font: 10px/1.9 Consolas, monospace; letter-spacing: .12em; color: #ad8fa5; }
+    footer a { padding: 6px 0; text-decoration: none; font-size: .76rem; color: #e5c8ce; } footer a:hover { color: #ffd394; }
+    @media (max-width: 800px) {
+      .wrap { width: min(100% - 36px, 1240px); } .poster { margin: 24px 0 30px; }
+      .masthead { min-height: 72px; } .caption { line-height: 1.7; align-items: flex-start; } .identity { max-width: 180px; }
+      .strip { align-items: flex-start; flex-direction: column; gap: 11px; padding: 25px 0; margin-bottom: 35px; }
+      .project { grid-template-columns: 1fr; gap: 24px; padding-bottom: 40px; } .project h2 { font-size: clamp(4.4rem, 24vw, 6.8rem); margin-bottom: 28px; }
+      .project .eyebrow { font-size: .65rem; } .lede { font-size: .92rem; } .facts > div { grid-template-columns: 115px 1fr; padding: 15px 0; }
     }
-    @media (max-width: 420px) {
-      .repo-list { grid-template-columns: 1fr; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .play .mainstage, .play .ringeffect.rim { transition: none; }
-      .play .scene.is-tapped .ringeffect { animation: none; }
-    }
+    @media (max-width: 420px) { .caption .identity { display: none; } .also nav { gap: 19px; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .link svg { transition: none; } }
   </style>
-</head>
+<style>
+.poster .ringeffect:not(.rim) { opacity: 0; }
+.poster .ringeffect.rim { opacity: 0; transition: opacity .15s ease-out; }
+.poster .scene:hover .ringeffect.rim { opacity: 1; }
+.poster .mainstage { transition: filter .20s ease-out; }
+.poster .scene:hover .mainstage { filter: drop-shadow(0 0 20px #ff628a66); }
+.poster .scene.is-tapped .ringeffect.rim { opacity: 1; animation: ring-out .40s ease-out both; }
+@keyframes ring-out { from { opacity:.65; } to { opacity:0; } }
+@media (prefers-reduced-motion: reduce) { .poster .mainstage, .poster .ringeffect.rim { transition: none; } }
+</style></head>
 <body>
-    <header class="page top">
-      <a class="who" href="https://github.com/YM555"><span>YM555</span></a>
-      <nav aria-label="主页导航"><a href="#knock">knock</a><a href="#repositories">仓库</a><a href="https://github.com/YM555/knock/releases">下载</a></nav>
-    </header>
-    <main class="page">
-      <section class="intro" aria-labelledby="profile-title">
-        <div class="identity">
-          <div class="hello">
-            <div class="face"><img src="https://github.com/YM555.png?size=264" width="108" height="108" alt="YM555 的 GitHub 头像"></div>
-            <div class="greeting"><h1 id="profile-title">YM555</h1><p class="bio">写点代码。</p></div>
-          </div>
-          <p class="version"><span>knock</span> v0.12.10 · Windows</p>
-          <p class="summary">本地优先的桌面 API 调试客户端。</p>
-          <ul class="actions">
-            <li><a class="primary" href="https://github.com/YM555/knock/releases/latest">下载 Windows 版 <span aria-hidden="true">↓</span></a></li>
-            <li><a class="secondary" href="https://github.com/YM555/knock">查看源码 <span aria-hidden="true">↗</span></a></li>
-          </ul>
-        </div>
-        <div class="doorway">
-          <button class="play" type="button" aria-label="打开 knock 项目" aria-controls="live-copy" aria-pressed="false">
-            <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="group" data-knock-href="https://github.com/YM555/knock" aria-labelledby="title desc" viewBox="0 0 1280 640" width="1280" height="640" id="knock-art">
+  <header class="wrap masthead">
+    <a class="brand" href="https://github.com/YM555" target="_blank" rel="noopener noreferrer" aria-label="YM555 on GitHub"><i>YM</i>555<span>/</span></a>
+    <p class="eyebrow">A SMALL DOOR, OPEN TO THE WEB</p>
+  </header>
+  <main class="wrap">
+    <section class="poster" aria-label="YM555 个人视觉海报">
+      <svg id="knock-art" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="group" data-knock-href="https://github.com/YM555/knock" aria-labelledby="title desc" viewBox="0 0 1280 640" width="1280" height="640">
 <title id="title">YM555 — Make a little noise.</title>
+<desc id="desc">Night-violet editorial cover with an over-sized porcelain YM555 wordmark and a rose-enamel heart pin on a magenta doorway. A glossy ivory card reads PRESS TO MAKE A LITTLE NOISE. A pink ribbed strip reads knock knock. The footer points to an open-source desktop API client, knock, built with Tauri 2, Rust and React.</desc>
 <defs>
     <linearGradient id="night" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#24182e"/><stop offset=".58" stop-color="#1a121f"/><stop offset="1" stop-color="#150e20"/></linearGradient>
     <linearGradient id="door" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#221626"/><stop offset="1" stop-color="#3b2437"/></linearGradient>
@@ -238,7 +163,9 @@
               <path d="M-32 4Q-14-24-28-52M-29 36q19-13 20-32" fill="none" stroke="#aa686e" stroke-width="1.4" opacity=".46"/>
               <path d="M18 15 42 22 54 12" fill="none" stroke="#ffe7d1" stroke-width="2.4" stroke-linecap="round" opacity=".75"/>
               <!-- Luminous rim, and one distinct rose tick --><circle class="pulse" cx="25" cy="-10" r="151" fill="none" stroke="#ff9cae" stroke-width="1.8" opacity="0" pointer-events="none"/>
-              </g>
+              <g fill="#135248" stroke="#481d34" stroke-width=".9">
+                <circle cx="0" cy="-108" r="2"/><circle cx="30" cy="-104" r="2"/><circle cx="-34" cy="-102" r="2"/><circle cx="64" cy="-88" r="2"/><circle cx="-68" cy="-83" r="2"/><circle cx="90" cy="-61" r="2"/><circle cx="-93" cy="-55" r="2"/><circle cx="108" cy="-29" r="2"/><circle cx="-109" cy="-21" r="2"/><circle cx="109" cy="9" r="2"/><circle cx="-104" cy="30" r="2"/><circle cx="102" cy="47" r="2"/><circle cx="-89" cy="68" r="2"/><circle cx="85" cy="76" r="2"/><circle cx="-64" cy="90" r="2"/><circle cx="61" cy="97" r="2"/><circle cx="-30" cy="106" r="2"/><circle cx="25" cy="109" r="2"/><circle cx="0" cy="111" r="1.5"/>
+              </g><g class="coordinate" transform="translate(584 310)" fill="#f6ccd2" font-family="IBM Plex Mono" font-size="10"><text y="0" letter-spacing="2" fill="#e3afc5">THE DOORBELL</text><path d="M0 10H94" stroke="#a76882" stroke-opacity=".6"/><text y="33" letter-spacing="1">移过来，推一下。</text><text y="51" letter-spacing="1.1" fill="#ffbe9f">CLICK / 打开 KNOCK ↗</text></g></g>
 <g class="auraglow" style="transform-origin:1002px 378px" pointer-events="none"><ellipse cx="1002" cy="378" rx="358" ry="296" fill="url(#aura)"/></g>
 <g class="spark" pointer-events="none"><circle cx="647" cy="249" r="1.7" fill="#ffe6c7"/><circle cx="1065" cy="606" r="2.5" fill="#ffd394"/><circle cx="617" cy="458" r="1.5" fill="#ffa0b8"/><circle cx="1209" cy="402" r="1.6" fill="#ffd7bd"/></g>
 </g>
@@ -281,11 +208,31 @@
           </g>
 
           <!-- Identity marker: all readable type stays outside the portal -->
+          <g transform="translate(51 727)">
+            <path d="M14 0Q0 0 0 14L0 37 M14 0H153" fill="none" stroke="#e398a1" stroke-opacity=".66"/>
+            <path d="m8 8 7 14 7-14M22 22V8l8 10V8M22 22l-8-10" fill="none" stroke="#ffd7c1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="48" y="18" fill="#ffceb9" font-family="IBM Plex Mono" font-size="12" font-weight="500" letter-spacing="1.7">PERSONAL FIELD NOTES</text>
+            <text x="48" y="33" fill="#b690a7" font-family="IBM Plex Mono" font-size="8.5" letter-spacing="2.2">CODE  /  PEOPLE  /  PIXELS</text>
+          </g>
+          <g transform="translate(131850 130)">
+            <circle cx="0" cy="0" r="2.4" fill="#ff6486"/><text x="11" y="4" fill="#ffaeaa" font-family="IBM Plex Mono" font-size="9" letter-spacing="1.6">FIELD NOTES</text>
+          </g>
           <g transform="translate(52 192)" font-family="Bodoni Moda" font-weight="700" font-size="181" font-style="italic" letter-spacing="-9">
             <title>YM555</title>
             <text x="6" y="6" fill="#07070c" opacity=".78">YM555</text>
             <text x="6" y="6" fill="none" stroke="#91556e" stroke-width="1" opacity=".44">YM555</text>
             <text x="0" y="0" fill="url(#ivory)">YM555</text>
+          </g>
+          <g transform="translate(1689 493)">
+            <rect y="-16" width="36" height="1" fill="#ffa89c"/>
+            <path d="M0-18v-8M4-18v-5" stroke="#ffa89c"/>
+            <text x="48" y="48" fill="#ffa89c" font-family="IBM Plex Mono" font-weight="500" font-size="9" letter-spacing="2.8">FIELD NOTES</text>
+            <text x="4" y="45" fill="#ffb19e" font-family="IBM Plex Sans" font-weight="500" font-size="14" letter-spacing="3.8">MAKE A LITTLE NOISE.</text>
+            <text x="4" y="69" fill="#d0adbd" font-family="IBM Plex Sans" font-size="13" letter-spacing="1.7">敲一下。把想法做成真实的东西。</text>
+          </g>
+          <g transform="translate(58 390)">
+            <path d="M0 0H34" stroke="#9e687f"/><path d="m27-3 7 3-7 3" fill="none" stroke="#ffa89c"/>
+            <text x="47" y="4" fill="#f8c5b8" font-family="IBM Plex Mono" font-size="11" letter-spacing="1.7">OPEN ATELIER</text>
           </g>
           <!-- Actual public project, editorial annotation not a fake button -->
           <g transform="translate(51 462)">
@@ -303,213 +250,184 @@
           </g>
         </g>
         
-</svg>
-          </button>
-          <div class="under"><p id="live-copy" role="status" aria-live="polite">点一下，打开 knock。</p><span class="play-label" aria-hidden="true">点门环 ↗</span></div>
-        </div>
-      </section>
-      <section class="more" id="knock" aria-labelledby="ui-heading">
-        <div class="section-title"><h2 id="ui-heading">knock</h2><p>桌面 API 调试客户端，项目数据保存在本机。</p></div>
-        <div class="themes" role="group" aria-label="切换界面截图">
-          <button type="button" data-theme="dark" aria-pressed="true">深色</button><button type="button" data-theme="light" aria-pressed="false">浅色</button>
-        </div>
-        <div class="gallery" aria-label="knock 真实界面截图">
-          <figure class="main-shot">
-            <a href="https://github.com/YM555/knock"><picture><source id="theme-shot" media="(prefers-color-scheme: light)" srcset="https://github.com/YM555/knock/raw/refs/heads/master/docs/screenshots/screenshot-editor.png"><img id="current-shot" src="https://github.com/YM555/knock/raw/refs/heads/master/docs/screenshots/screenshot-editor-dark.png" width="1440" height="900" loading="lazy" alt="knock 的请求编辑器：左边是接口列表，上方是 POST 请求和 JSON，下方是响应体。"></picture></a>
-            <figcaption><span>请求编辑器</span><span id="theme-note">深色主题</span></figcaption>
-          </figure>
-          <figure class="side-shot">
-            <a href="https://github.com/YM555/knock/tree/master/docs/screenshots"><img src="https://github.com/YM555/knock/raw/refs/heads/master/docs/screenshots/screenshot-workspace-home.png" width="1440" height="900" loading="lazy" alt="knock 工作台：没有打开标签页时，显示接口列表、最近历史和项目概况。"></a>
-            <figcaption><span>工作台</span><span>更多截图 ↗</span></figcaption>
-          </figure>
-        </div>
-      </section>
-      <section class="repos" id="repositories" aria-labelledby="repos-heading">
-        <div class="section-title"><h2 id="repos-heading">仓库</h2><p><a href="https://github.com/YM555?tab=repositories">全部仓库 ↗</a></p></div>
-        <ul class="repo-list">
-          <li><a class="repo" href="https://github.com/YM555/knock"><span class="repo-name">knock</span><span class="repo-desc">桌面 API 调试客户端，数据保存在本机。</span><span class="lang rust"><i></i>Rust</span></a></li>
-          <li><a class="repo" href="https://github.com/YM555/dateparser"><span class="repo-name">dateparser</span><span class="repo-desc">日期解析工具。</span><span class="lang python"><i></i>Python</span></a></li>
-          <li><a class="repo" href="https://github.com/YM555/notes"><span class="repo-name">notes</span><span class="repo-desc">收集</span></a></li>
-          <li><a class="repo" href="https://github.com/YM555/Rain-cloud"><span class="repo-name">Rain-cloud</span><span class="repo-desc">Java 仓库</span><span class="lang java"><i></i>Java</span></a></li>
-        </ul>
-      </section>
-    </main>
-    <footer class="page foot"><p>YM555 · <a href="https://github.com/YM555/knock">knock 源码</a> · <a href="https://github.com/YM555/knock/blob/master/LICENSE">MIT License</a></p></footer>
-    <script>/* 线上 GitHub README 只加载可静态呈现的 SVG。独立打开这张海报，
- * 即可用原始交互脚本给同一扇门环添加光晕、敲击和项目入口。
- */
-(() => {
-  'use strict';
-  const project = 'https://github.com/YM555/knock';
-  let opening = false;
-  const play = document.querySelector('button.play');
-  const source = document.querySelector('a.secondary');
-  const hitArea = play && play.querySelector('svg .scene');
-  function start() {
-    const art = document.querySelector('#knock-art');
-    const scene = art && art.querySelector('.scene');
-    const stage = art && art.querySelector('.mainstage');
-    // 图稿的几何按局部坐标组织：门板旋转 -12° 后，暖色标牌起点是 584 310。
-    const plate = art && art.querySelector('[transform="translate(733 364) rotate(-12)"]');
-    const motionPlate = plate || (stage && Array.from(stage.children).find(x => x.tagName.toLowerCase() === 'g' && (x.getAttribute('transform') || '').includes('translate(584 310)')));
-    if (!scene || !stage || !motionPlate) return;
-    motionPlate.dataset.base = motionPlate.getAttribute('transform');
-    stage.style.transformOrigin = '840px 303px';
-    motionPlate.style.transformOrigin = '733px 364px';
-    motionPlate.style.transformBox = 'view-box';
-  const target = art.querySelector('[data-knock-href]') || scene;
-  const live = document.querySelector('#live-copy');
-  const quiet = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
-  let glow = 0, turn = 0, press = 0, punch = 0, rhythm = 0, timer = 0, raf = 0, last = 0, hovering = false;
-  const set = (key, value) => art.style.setProperty(key, String(value));
-  const quietMotion = () => quiet && quiet.matches;
-  function frame(now) {
-    raf = 0;
-    if (quietMotion()) return;
-    const dt = Math.min(40, last ? now - last : 16) / 1000;
-    last = now;
-    const desiredGlow = hovering || turn ? 1 : 0.36;
-    glow += (desiredGlow - glow) * Math.min(1, dt * 7);
-    art.style.setProperty('--glow', glow.toFixed(3));
-    if (stage) stage.style.filter = glow > .2 ? 'drop-shadow(0 0 ' + (11 + glow * 17 + press * 10).toFixed(1) + 'px rgba(255,116,158,.34))' : '';
-    turn *= Math.pow(0.13, dt);
-    press *= Math.pow(0.001, dt);
-    punch += (0 - punch) * Math.min(1, dt * 9);
-    if (Math.abs(turn) < 0.035) turn = 0;
-    set('--glow', glow.toFixed(3));
-    set('--turn', turn.toFixed(3) + 'deg');
-    set('--press', press.toFixed(3));
-    set('--punch', punch.toFixed(3));
-    motionPlate.style.transform = 'rotate(' + turn.toFixed(2) + 'deg) scale(' + (1 - press * 0.06).toFixed(4) + ')';
-    if (turn || press || punch > 0.002 || (hovering && Math.abs(glow - 1) > 0.01)) raf = requestAnimationFrame(frame);
-    else { last = 0; motionPlate.style.transform = ''; set('--press', 0); set('--punch', 0); }
-  }
-  function paint() {
-    if (quietMotion()) { stop(); return; }
-    if (raf) cancelAnimationFrame(raf);
-    last = 0; raf = requestAnimationFrame(frame);
-  }
-  function stop() {
-    if (raf) cancelAnimationFrame(raf);
-    raf = 0; last = 0;
-    glow = 0; turn = 0; press = 0; punch = 0; hovering = false;
-    art.classList.remove('is-tapped');
-    scene.setAttribute('aria-pressed', 'false');
-    if (play) play.setAttribute('aria-pressed', 'false');
-    ['--glow', '--turn', '--press', '--punch'].forEach(k => art.style.removeProperty(k));
-    motionPlate.style.transform = '';
-  }
-  function knock() {
-    if (live) live.textContent = '正在打开 knock。';
-    if (quietMotion()) return;
-    rhythm = (rhythm + 1) % 4;
-    turn = (rhythm || 4) * 9;
-    press = 1; punch = 1;
-    art.classList.add('is-tapped');
-    scene.setAttribute('aria-pressed', 'true');
-    if (play) play.setAttribute('aria-pressed', 'true');
-    clearTimeout(timer);
-    timer = setTimeout(() => { rhythm = 0; }, 750);
-    paint();
-  }
-  function open() {
-    if (opening) return;
-    opening = true;
-    setTimeout(() => { opening = false; }, 420);
-    // 用公开项目链接作为原生跳转目标；不依赖弹窗拦截器的放行策略。
-    if (source) {
-      const target = new URL(source.href);
-      if (target.protocol === 'https:' && target.hostname === 'github.com') window.location.assign(target.href);
-    } else window.open(project, '_blank', 'noopener,noreferrer');
-  }
-  // 主页外层是按钮，统一接收点击和键盘，不必让 SVG 嵌套聚焦。
-  if (play) {
-    play.setAttribute('type', 'button');
-    play.dataset.live = 'true';
-    scene.setAttribute('tabindex', '-1');
-    const launch = () => {
-      const node = art && art.querySelector('.scene');
-      const state = document.querySelector('#live-copy');
-      if (node) node.setAttribute('aria-pressed', 'true');
-      if (state) state.textContent = '正在打开 knock。';
-      // 直接导航在受信任的用户激活内发起，不依赖嵌套 SVG 合成事件。
-      // 同一页上的普通超链接在 Chromium 的跨进程跳转时最稳定，原生处理也保留打开/新标签页等操作。
-      if (source) window.open(source.href, '_blank', 'noopener');
-      else window.location.assign(project);
-    };
-    // 键盘点击 detail 为 0；鼠标或触摸的 click 都在用户激活内完成。
-    play.addEventListener('click', event => {
-      if (event.detail === 0 || event.isTrusted) launch();
-    });
-  }
-  // 新主页展示真实项目界面，允许手动选深浅截图；旧独立图稿没有此控件，仍沿用原有指针互动。
-  const themeButtons = Array.from(document.querySelectorAll('button[data-theme]'));
-  const themeShot = document.getElementById('theme-shot');
-  const themeNote = document.getElementById('theme-note');
-  const darkShot = 'https://github.com/YM555/knock/raw/refs/heads/master/docs/screenshots/screenshot-editor-dark.png';
-  const lightShot = 'https://github.com/YM555/knock/raw/refs/heads/master/docs/screenshots/screenshot-editor.png';
-  const themeQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
-  function showTheme(choice) {
-    const isLight = choice === 'light';
-    themeButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.theme === choice)));
-    if (themeShot) themeShot.media = isLight ? 'all' : 'not all';
-    if (themeShot) themeShot.srcset = isLight ? lightShot : darkShot;
-    if (themeNote) themeNote.textContent = isLight ? '浅色主题' : '深色主题';
-  }
-  themeButtons.forEach(button => button.addEventListener('click', () => showTheme(button.dataset.theme)));
-  if (themeQuery && themeQuery.addEventListener) themeQuery.addEventListener('change', event => showTheme(event.matches ? 'light' : 'dark'));
-  if (play) return;
-  const over = () => { if (!quietMotion()) { hovering = true; glow = Math.max(glow, .36); paint(); } };
-  const leave = () => { hovering = false; if (!quietMotion()) paint(); };
-  if (play) { play.addEventListener('pointerenter', over); play.addEventListener('pointerleave', leave); }
-  else { scene.addEventListener('pointerenter', over); scene.addEventListener('pointerleave', leave); }
-  // 冒泡目标不一定保留 focusable 属性；在可交互的 scene 上记录事件状态。
-  scene.addEventListener('pointerup', event => {
-    if (event.button === 0) {
-      // 打开项目直接由本次受信任的鼠标或触摸事件触发。
-      open();
-      knock();
-    }
-  });
-  scene.addEventListener('keydown', e => {
-    if (e.key !== 'Enter' && e.key !== ' ') return;
-    e.preventDefault();
-    if (e.repeat) return;
-    knock();
-    open();
-  });
-  if (quiet && quiet.addEventListener) quiet.addEventListener('change', () => {
-    clearTimeout(timer); rhythm = 0; stop(); if (live) live.textContent = '点击或按 Enter，打开 knock。';
-  });
-  art.dataset.playing = 'true';
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, {once:true});
-  else start();
-})();
-</script>
+<style>
+:root { --punch: 0; --turn: 0; --press: 0; }
+.scene { cursor: default; }
+@media (prefers-reduced-motion: no-preference) {
+  .auraglow { animation: aura 7s ease-in-out infinite alternate; }
+  .spark { animation: spark 4s ease-in-out infinite alternate; }
+  .pulse { animation: pulse 2.8s ease-out infinite; }
+  .tick { animation: tick 1.15s steps(2, end) infinite; }
+  .tickquiet { opacity: .72; }
+  .motiondot { animation: blink 2.1s ease-in-out infinite alternate; }
+}
+@keyframes aura { from { opacity: .81; } to { opacity: 1; transform: scale(1.03); } }
+@keyframes spark { from { opacity: .45; } to { opacity: 1; } }
+@keyframes pulse { from { opacity: .86; transform: translate(0,-1px); } to { opacity: 0; transform: translate(145px,-30px) scale(1.035); } }
+@keyframes tick { from { opacity: .47; } to { opacity: 1; } }
+@keyframes blink { from { opacity: .35; } to { opacity: 1; } }
+</style>
+<style>
+.poster .scene { cursor: pointer; user-select: none; -webkit-user-select: none; outline: none; }
+.scene:hover .auraglow { animation-play-state: paused; }
+.poster .scene .ringeffect { opacity: 0; }
+.poster .scene:hover .ringeffect, .poster .scene.is-tapped .ringeffect { opacity: 1; }
+.poster .scene:focus-visible { outline: 2px solid #ffd394; outline-offset: -4px; }
+@media (prefers-reduced-motion: reduce) { .pulse { display: none; } }
 
-    <script>/* 线上 GitHub README 只加载可静态呈现的 SVG。独立打开这张海报，
+@keyframes pulse { from { opacity: .87; transform: translate(0,-1px); } to { opacity: 0; transform: translate(141px,-27px) scale(1.045); } }
+@media (prefers-reduced-motion: no-preference) { .pulse { animation: pulse 2.8s ease-out infinite; transform-origin: 0 0; } }
+</style>
+    </section>
+    <div class="caption">
+      <p class="instruction"><span class="glyph" aria-hidden="true">☟</span><span><b>推一下门环。</b> 一扇为想法留的门。</span></p>
+      <span class="identity"><strong>YM555</strong> / 个人会客厅</span>
+    </div>
+    <section class="strip" aria-labelledby="punchline">
+      <div><span class="eyebrow">SOUND IS OPTIONAL</span><h1 id="punchline">想想还不够，得敲敲看。</h1></div>
+      <p>把灵感做成能打开的东西，<br>让它在真实世界里响一声。</p>
+    </section>
+    <section class="project" aria-labelledby="project-heading">
+      <div>
+        <span class="eyebrow">NOW OPEN / 在公开处打磨</span>
+        <h2 id="project-heading">knock</h2>
+        <p class="lede">一个本地优先的桌面 API 调试客户端。用 Tauri 2、Rust 和 React，把发送请求的日常，收进自己的桌面。</p>
+        <a class="link" href="https://github.com/YM555/knock" target="_blank" rel="noopener noreferrer">在 GitHub 查看 knock <svg viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 16 16 4M7 4h9v9"/></g></svg></a>
+      </div>
+      <dl class="facts">
+        <div><dt>PROJECT NOTES</dt><dd><span class="chips"><span class="chip">TAURI 2</span><span class="chip">RUST</span><span class="chip">REACT</span><span class="chip">MIT</span></span></dd></div>
+        <div><dt>THE DOOR</dt><dd><a href="https://github.com/YM555?tab=repositories" target="_blank" rel="noopener noreferrer">在 GitHub 浏览全部仓库 ↗</a></dd></div>
+        <div><dt>DRAWING CREDITS</dt><dd><a href="https://github.com/YM555.png?size=264" target="_blank" rel="noopener noreferrer">头像色盘取自 YM555 的 GitHub 头像</a></dd></div>
+      </dl>
+    </section>
+    <section class="also" aria-label="其他公开仓库">
+      <p><span class="eyebrow">ALSO ON THE SHELF</span> 其他公开仓库</p>
+      <nav>
+        <a href="https://github.com/YM555/Rain-cloud" target="_blank" rel="noopener noreferrer">Rain-cloud ↗</a>
+        <a href="https://github.com/YM555/dateparser" target="_blank" rel="noopener noreferrer">dateparser ↗</a>
+        <a href="https://github.com/YM555/notes" target="_blank" rel="noopener noreferrer">notes ↗</a>
+      </nav>
+    </section>
+    <p id="live-copy" class="eyebrow" role="status" aria-live="polite" aria-atomic="true" style="min-height:1.7em;padding:0 0 32px;margin:0">敲一下，门后会回答你。</p>
+  <script>
+(function () {
+  var root = document.querySelector('.poster');
+  if (!root) return;
+  var live = document.querySelector('#live-copy');
+  var insideOwnPoster = !!document.querySelector('.poster .scene');
+  if (!insideOwnPoster) live = null;
+  var scene = root.querySelector('.scene');
+  var rim = root.querySelector('.ringeffect');
+  var plate = root.querySelector('.mainstage');
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var previous = performance.now();
+  var turn = 0;
+  var press = 0;
+  var glow = 0;
+  var active = false;
+  var isOver = false;
+  var raf = 0;
+  var targetTurn = 0;
+  function render(now) {
+    raf = 0;
+    var dt = Math.min((now - previous) / 1000, 0.045);
+    previous = now;
+    turn += (targetTurn - turn) * Math.min(1, dt * 9);
+    press *= Math.exp(-dt * 2.8);
+    if (isOver) glow = Math.min(1, glow + dt * 2.5);
+    else glow *= Math.exp(-dt * 5);
+    root.style.setProperty('--turn', turn.toFixed(4));
+    root.style.setProperty('--press', press.toFixed(4));
+    root.style.setProperty('--punch', glow.toFixed(4));
+    if (rim) rim.style.opacity = String(Math.min(1, glow + press * .45));
+    if (scene) scene.style.filter = (glow > .2 || press > .1) ? 'drop-shadow(0 0 ' + (11 + glow * 17 + press * 10).toFixed(1) + 'px rgba(255,116,158,.34))' : '';
+    if (plate) plate.style.transform = 'rotate(' + (turn * 9).toFixed(3) + 'deg) scale(' + (1 - press * .032).toFixed(4) + ')';
+    if (active && ((!reduced.matches && Math.abs(targetTurn - turn) > .006) || press > .003 || glow > .003)) {
+      if (!raf) raf = requestAnimationFrame(render);
+    }
+  }
+  function wake() { if (!raf && !reduced.matches) raf = requestAnimationFrame(render); }
+  function open(target) {
+    var href = target.getAttribute('data-knock-href');
+    if (href) window.open(href, '_blank', 'noopener,noreferrer');
+  }
+  if (scene) {
+    scene.addEventListener('mouseenter', function (event) {
+      var at = event.target;
+      if (at !== scene && !scene.contains(at)) return;
+      isOver = true;
+      glow = Math.max(glow, .36);
+      wake();
+    });
+    scene.addEventListener('mouseleave', function () { isOver = false; wake(); });
+    scene.addEventListener('click', function (event) {
+      if (event.target !== scene && !scene.contains(event.target)) return;
+      var now = performance.now();
+      var tap = event.detail;
+      var rhythm = now - render.last < 750 ? render.drums % 3 + 1 : 1;
+      render.drums = rhythm;
+      render.last = now;
+      targetTurn = rhythm * 9;
+      press = 1;
+      glow = 1;
+      scene.classList.add('is-tapped');
+      scene.setAttribute('aria-pressed', String(rhythm === 3));
+      if (live) live.textContent = ['咚。敲一下。把想法做成真实的东西。', '咚，咚。两下。故事开始了。', '咚，咚，咚。三下。门开了。'][rhythm - 1];
+      wake();
+      if (tap && !root.classList.contains('poster')) open(root);
+    });
+    var keyTarget = scene.parentNode;
+    keyTarget.addEventListener('keydown', function (event) {
+      if (event.key !== ' ' && event.key !== 'Enter') return;
+      event.preventDefault();
+      var now = performance.now();
+      var rhythm = now - render.last < 750 ? render.drums % 3 + 1 : 1;
+      render.last = now;
+      render.drums = rhythm;
+      targetTurn = rhythm * 9;
+      press = 1; glow = 1;
+      scene.classList.add('is-tapped');
+      scene.setAttribute('aria-pressed', String(rhythm === 3));
+      if (live) live.textContent = ['咚。敲一下。把想法做成真实的东西。', '咚，咚。两下。故事开始了。', '咚，咚，咚。三下。门开了。'][rhythm - 1];
+      wake();
+      if (!root.classList.contains('poster')) open(root);
+    });
+  }
+  var stillMotion = function () {
+    active = !reduced.matches;
+    if (!active) {
+      if (raf) cancelAnimationFrame(raf);
+      raf = 0;
+      ['--turn', '--press', '--punch'].forEach(function(n) { root.style.removeProperty(n); });
+      if (rim) rim.style.opacity = '';
+      if (plate) plate.style.transform = '';
+      if (scene) { scene.classList.remove('is-tapped'); scene.style.filter = ''; }
+    }
+    wake();
+  };
+  if (reduced.addEventListener) reduced.addEventListener('change', stillMotion);
+  else if (reduced.addListener) reduced.addListener(stillMotion);
+  stillMotion();
+})();
+</script></main>
+  <footer><div class="wrap"><p>YM555 / KNOCK ON — DESIGNED TO MAKE A LITTLE NOISE.</p><a href="#punchline">回到那句话 ↑</a></div></footer>
+<script>/* 线上 GitHub README 只加载可静态呈现的 SVG。独立打开这张海报，
  * 即可用原始交互脚本给同一扇门环添加光晕、敲击和项目入口。
  */
 (() => {
   'use strict';
   const project = 'https://github.com/YM555/knock';
-  let opening = false;
-  const play = document.querySelector('button.play');
-  const source = document.querySelector('a.secondary');
-  const hitArea = play && play.querySelector('svg .scene');
   function start() {
     const art = document.querySelector('#knock-art');
     const scene = art && art.querySelector('.scene');
     const stage = art && art.querySelector('.mainstage');
     // 图稿的几何按局部坐标组织：门板旋转 -12° 后，暖色标牌起点是 584 310。
-    const plate = art && art.querySelector('[transform="translate(733 364) rotate(-12)"]');
-    const motionPlate = plate || (stage && Array.from(stage.children).find(x => x.tagName.toLowerCase() === 'g' && (x.getAttribute('transform') || '').includes('translate(584 310)')));
-    if (!scene || !stage || !motionPlate) return;
-    motionPlate.dataset.base = motionPlate.getAttribute('transform');
+    const plate = stage && Array.from(stage.children).find(x => x.tagName.toLowerCase() === 'g' && (x.getAttribute('transform') || '').includes('translate(584 310)'));
+    if (!scene || !stage || !plate) return;
+    plate.dataset.base = plate.getAttribute('transform');
     stage.style.transformOrigin = '840px 303px';
-    motionPlate.style.transformOrigin = '733px 364px';
-    motionPlate.style.transformBox = 'view-box';
+    plate.style.transformOrigin = '584px 310px';
+    plate.style.transformBox = 'view-box';
   const target = art.querySelector('[data-knock-href]') || scene;
   const live = document.querySelector('#live-copy');
   const quiet = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -533,9 +451,9 @@
     set('--turn', turn.toFixed(3) + 'deg');
     set('--press', press.toFixed(3));
     set('--punch', punch.toFixed(3));
-    motionPlate.style.transform = 'rotate(' + turn.toFixed(2) + 'deg) scale(' + (1 - press * 0.06).toFixed(4) + ')';
+    plate.style.transform = 'rotate(' + turn.toFixed(2) + 'deg) scale(' + (1 - press * 0.06).toFixed(4) + ')';
     if (turn || press || punch > 0.002 || (hovering && Math.abs(glow - 1) > 0.01)) raf = requestAnimationFrame(frame);
-    else { last = 0; motionPlate.style.transform = ''; set('--press', 0); set('--punch', 0); }
+    else { last = 0; plate.style.transform = ''; set('--press', 0); set('--punch', 0); }
   }
   function paint() {
     if (quietMotion()) { stop(); return; }
@@ -548,74 +466,33 @@
     glow = 0; turn = 0; press = 0; punch = 0; hovering = false;
     art.classList.remove('is-tapped');
     scene.setAttribute('aria-pressed', 'false');
-    if (play) play.setAttribute('aria-pressed', 'false');
     ['--glow', '--turn', '--press', '--punch'].forEach(k => art.style.removeProperty(k));
-    motionPlate.style.transform = '';
+    plate.style.transform = '';
   }
   function knock() {
-    if (live) live.textContent = '正在打开 knock。';
+    if (live) live.textContent = '咚！门开了，正在前往 knock。';
     if (quietMotion()) return;
     rhythm = (rhythm + 1) % 4;
     turn = (rhythm || 4) * 9;
     press = 1; punch = 1;
     art.classList.add('is-tapped');
     scene.setAttribute('aria-pressed', 'true');
-    if (play) play.setAttribute('aria-pressed', 'true');
     clearTimeout(timer);
     timer = setTimeout(() => { rhythm = 0; }, 750);
     paint();
   }
   function open() {
-    if (opening) return;
-    opening = true;
-    setTimeout(() => { opening = false; }, 420);
-    // 用公开项目链接作为原生跳转目标；不依赖弹窗拦截器的放行策略。
-    if (source) {
-      const target = new URL(source.href);
-      if (target.protocol === 'https:' && target.hostname === 'github.com') window.location.assign(target.href);
-    } else window.open(project, '_blank', 'noopener,noreferrer');
+    if (live) live.textContent = '咚！门开了，正在前往 knock。';
+    const link = document.createElement('a');
+    link.href = project;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
   }
-  // 主页外层是按钮，统一接收点击和键盘，不必让 SVG 嵌套聚焦。
-  if (play) {
-    play.setAttribute('type', 'button');
-    play.dataset.live = 'true';
-    scene.setAttribute('tabindex', '-1');
-    const launch = () => {
-      const node = art && art.querySelector('.scene');
-      const state = document.querySelector('#live-copy');
-      if (node) node.setAttribute('aria-pressed', 'true');
-      if (state) state.textContent = '正在打开 knock。';
-      // 直接导航在受信任的用户激活内发起，不依赖嵌套 SVG 合成事件。
-      // 同一页上的普通超链接在 Chromium 的跨进程跳转时最稳定，原生处理也保留打开/新标签页等操作。
-      if (source) window.open(source.href, '_blank', 'noopener');
-      else window.location.assign(project);
-    };
-    // 键盘点击 detail 为 0；鼠标或触摸的 click 都在用户激活内完成。
-    play.addEventListener('click', event => {
-      if (event.detail === 0 || event.isTrusted) launch();
-    });
-  }
-  // 新主页展示真实项目界面，允许手动选深浅截图；旧独立图稿没有此控件，仍沿用原有指针互动。
-  const themeButtons = Array.from(document.querySelectorAll('button[data-theme]'));
-  const themeShot = document.getElementById('theme-shot');
-  const themeNote = document.getElementById('theme-note');
-  const darkShot = 'https://github.com/YM555/knock/raw/refs/heads/master/docs/screenshots/screenshot-editor-dark.png';
-  const lightShot = 'https://github.com/YM555/knock/raw/refs/heads/master/docs/screenshots/screenshot-editor.png';
-  const themeQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
-  function showTheme(choice) {
-    const isLight = choice === 'light';
-    themeButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.theme === choice)));
-    if (themeShot) themeShot.media = isLight ? 'all' : 'not all';
-    if (themeShot) themeShot.srcset = isLight ? lightShot : darkShot;
-    if (themeNote) themeNote.textContent = isLight ? '浅色主题' : '深色主题';
-  }
-  themeButtons.forEach(button => button.addEventListener('click', () => showTheme(button.dataset.theme)));
-  if (themeQuery && themeQuery.addEventListener) themeQuery.addEventListener('change', event => showTheme(event.matches ? 'light' : 'dark'));
-  if (play) return;
-  const over = () => { if (!quietMotion()) { hovering = true; glow = Math.max(glow, .36); paint(); } };
-  const leave = () => { hovering = false; if (!quietMotion()) paint(); };
-  if (play) { play.addEventListener('pointerenter', over); play.addEventListener('pointerleave', leave); }
-  else { scene.addEventListener('pointerenter', over); scene.addEventListener('pointerleave', leave); }
+  scene.addEventListener('pointerenter', () => { if (!quietMotion()) { hovering = true; glow = Math.max(glow, .36); paint(); } });
+  scene.addEventListener('pointerleave', () => { hovering = false; if (!quietMotion()) paint(); });
   // 冒泡目标不一定保留 focusable 属性；在可交互的 scene 上记录事件状态。
   scene.addEventListener('pointerup', event => {
     if (event.button === 0) {
@@ -632,13 +509,12 @@
     open();
   });
   if (quiet && quiet.addEventListener) quiet.addEventListener('change', () => {
-    clearTimeout(timer); rhythm = 0; stop(); if (live) live.textContent = '点击或按 Enter，打开 knock。';
+    clearTimeout(timer); rhythm = 0; stop(); if (live) live.textContent = '咚。敲一下。把想法做成真实的东西。';
   });
   art.dataset.playing = 'true';
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, {once:true});
   else start();
 })();
-</script>
-  </body>
+</script></body>
 </html>
