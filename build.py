@@ -177,11 +177,8 @@ def main():
     for element in list(node.iter(ns + 'g')):
         if element.get('transform') in ('translate(51 727)', 'translate(131850 130)', 'translate(1689 493)', 'translate(58 390)'):
             element.getparent().remove(element)
-    # 外层暖色牌面是可动画的标牌，保留实绘路径、去掉模板文字。
+    # 外层暖色牌面是可动画的标牌，保留完整的图形与渐变。
     plaque = next(x for x in node.iter(ns + 'g') if x.get('transform') == 'translate(733 364) rotate(-12)')
-    for desc in list(plaque.iter()):
-        if isinstance(desc.tag, str) and desc.tag.endswith(('}text', '}tspan')):
-            desc.getparent().remove(desc)
     mainstage = next(x for x in node.iter(ns + 'g') if x.get('class') == 'mainstage')
     for child in list(mainstage):
         if isinstance(child.tag, str) and child.tag.endswith('}g'):
