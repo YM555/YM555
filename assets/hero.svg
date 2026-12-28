@@ -62,7 +62,7 @@
             </g>
             <path d="M801 516 828 509 1025 466 1055 480 1026 498 801 528Z" fill="#4e2d46" stroke="#b66e86" stroke-opacity=".34"/>
             <path d="M815 520 1027 478 1048 485 1021 496 810 533Z" fill="#1b1121"/>
-            <g class="scene" role="link" tabindex="0" aria-label="打开 YM555 的 knock 项目" aria-pressed="false" aria-controls="live-copy"><g transform="translate(840 303) rotate(-12)"><g class="mainstage" style="transform-origin:840px 303px">
+            <g class="scene" role="link" tabindex="0" aria-label="打开 knock" aria-pressed="false" aria-controls="live-copy"><g transform="translate(840 303) rotate(-12)"><g class="mainstage" style="transform-origin:840px 303px">
               <circle r="150" fill="url(#softshadow)" opacity=".8"/>
               <circle r="139" fill="#4e263d"/>
               <circle class="ringeffect rim" r="141" fill="none" stroke="url(#punch)" stroke-width="2.6" stroke-linecap="round" pathLength="100" stroke-dasharray="18 100" stroke-dashoffset="-55"/><circle r="139" fill="url(#rimfold)" stroke="#200f21" stroke-width="4"/>
@@ -162,12 +162,12 @@
             <text x="0" y="45" fill="#fff0dd" font-family="IBM Plex Sans" font-size="28" font-weight="600" letter-spacing="-.5">knock</text>
             <path d="M114 34h54m-6-5 6 5-6 5" fill="none" stroke="#ffa89c"/>
             <text x="186" y="29" fill="#f6d4d1" font-family="IBM Plex Sans" font-size="15">桌面 API 调试，本地优先。</text>
-            <text x="186" y="47" fill="#c6a0b8" font-family="IBM Plex Mono" font-size="10" letter-spacing="1.5">TAURI 2  /  RUST  /  REACT</text>
+            <text x="186" y="47" fill="#c6a0b8" font-family="IBM Plex Mono" font-size="10" letter-spacing="1.5">RUST / API-CLIENT / MIT-LICENSE</text>
           </g>
           <!-- the portrait's smaller companion mark -->
           <g transform="translate(1221 38)">
             <path d="M0 0h13M13 0v13" stroke="#e496a3" stroke-opacity=".55"/>
-            <text x="-7" y="192" font-family="IBM Plex Mono" font-size="10" letter-spacing="3" fill="#d7a7b8" transform="translate(188 4) rotate(90)">THIS SIDE UP / KEEP MAKING</text>
+            <text x="-7" y="192" font-family="IBM Plex Mono" font-size="10" letter-spacing="3" fill="#d7a7b8" transform="translate(188 4) rotate(90)">2026 / 12 / 28 · PUBLIC / KEEP MAKING</text>
           </g>
         </g>
         
