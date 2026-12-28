@@ -8,6 +8,8 @@ lang: 'zh-CN'
 
 ## YM555
 
+[打开互动主页（门环、界面截图、仓库）](https://github.com/YM555/YM555/blob/main/index.html)
+
 写点代码。
 
 **knock**　本地优先的桌面 API 调试客户端，用 Rust、Tauri 和 React 构建，MIT 许可。
@@ -19,6 +21,6 @@ lang: 'zh-CN'
 [dateparser](https://github.com/YM555/dateparser) · [notes](https://github.com/YM555/notes) · [全部仓库](https://github.com/YM555?tab=repositories)
 
 <!--
-改文案：编辑本文件。改首页：编辑 simple_page.py。
-更新动作只检查公开的 knock 仓库和正式版本，同步本主页的 index.html。
+改文案：编辑本文件。改首页：编辑 simple_page.py、profile_layout.html 后本地构建。
+更新动作只检查公开的 knock 仓库和正式版本，不改写主页。
 -->
