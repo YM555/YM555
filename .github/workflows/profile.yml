@@ -1,11 +1,8 @@
-name: Refresh profile poster
+name: Update public project links
 
 on:
   push:
     branches: [main]
-    paths:
-      - .github/workflows/profile.yml
-      - assets/**
   schedule:
     - cron: '17 1 * * *'
   workflow_dispatch:
@@ -14,34 +11,26 @@ permissions:
   contents: write
 
 concurrency:
-  group: profile-poster-main
+  group: profile-links
   cancel-in-progress: false
 
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 5
     steps:
-      - name: Check out profile sources
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
           ref: main
-      - name: Refresh project teaser from public repositories
-        id: refresh
+      - name: Sync the public profile from YM555/knock
         run: |
           set -eu
-          # Only public API fields are used; failure preserves the last checked-in poster.
           python3 refresh.py --out "$RUNNER_TEMP/profile-out"
-          cp "$RUNNER_TEMP/profile-out/assets/hero.svg" assets/hero.svg
+          cp "$RUNNER_TEMP/profile-out/index.html" index.html
           cp "$RUNNER_TEMP/profile-out/README.md" README.md
-          if git diff --quiet -- assets/hero.svg README.md; then
-            echo changed=false >> "$GITHUB_OUTPUT"
-          else
-            echo changed=true >> "$GITHUB_OUTPUT"
+          if git diff --quiet -- index.html README.md; then
+            exit 0
           fi
-      - name: Publish refreshed poster when the public project changes
-        if: steps.refresh.outputs.changed == 'true'
-        run: |
-          git add -- assets/hero.svg README.md
-          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'chore(profile): refresh public project poster [skip ci]'
+          git add -- index.html README.md
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Update profile links'
           git push origin HEAD:main
